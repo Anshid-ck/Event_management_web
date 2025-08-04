@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>My Bookings</h2>
+{% if messages %}
+    {% for message in messages %}
+        <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+    {% endfor %}
+{% endif %}
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Event</th>
+            <th>Date</th>
+            <th>Status</th>
+            <th>Booked At</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for booking in bookings %}
+        <tr>
+            <td>{{ booking.event.name }}</td>
+            <td>{{ booking.event.date }}</td>
+            <td>{{ booking.status|title }}</td>
+            <td>{{ booking.booked_at }}</td>
+            <td>
+                {% if booking.status != 'cancelled' %}
+                <form method="post" action="{% url 'my_bookings' %}">
+                    {% csrf_token %}
+                    <input type="hidden" name="booking_id" value="{{ booking.id }}">
+                    <button type="submit" class="btn btn-danger btn-sm">Cancel</button>
+                </form>
+                {% else %}
+                <span class="text-muted">Cancelled</span>
+                {% endif %}
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="5">No bookings yet.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

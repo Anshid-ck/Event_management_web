@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block title %} {{ event.name }} {% endblock %}
+{% load static %}
+{% block content %}
+<link rel="stylesheet" href="{% static 'assets/css/wedding.css' %}">
+<div class="container mt-5">
+    <div class="card shadow-sm">
+        {% if event.image %}
+            <img src="{{ event.image.url }}" class="card-img-top" alt="{{ event.name }}">
+        {% endif %}
+        <div class="card-body text-center">
+            <h2 class="fw-bold">{{ event.name }}</h2>
+            <p class="text-muted">{{ event.description }}</p>
+            <a href="{% url 'booking' event.id %}" class="btn btn-success">Book Now</a>
+        </div>
+    </div>
+</div>
+    
+</body>
+</html>
+{% endblock %}

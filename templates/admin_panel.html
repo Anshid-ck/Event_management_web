@@ -1,0 +1,596 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Admin Panel - EventSphere{% endblock %}
+
+{% block extra_css %}
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'assets/css/admin_dashboard.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="admin-wrapper">
+    <!-- Admin Header -->
+    <header class="admin-header">
+        <div class="container-fluid">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <h1 class="header-title">
+                        <i class="bi bi-speedometer2 me-3"></i>
+                        Admin Dashboard
+                    </h1>
+                    <p class="header-subtitle">Welcome back, {{ user.get_full_name|default:user.username }}!</p>
+                </div>
+                <div class="col-md-4">
+                    <div class="admin-profile">
+                        <div class="profile-info">
+                            <small class="last-login">Last login</small>
+                            <div class="login-time">{{ user.last_login|date:"M d, Y H:i" }}</div>
+                        </div>
+                        <div class="profile-avatar">
+                            {% if user.profile_picture %}
+                            <img src="{{ user.profile_picture.url }}" alt="Admin" class="avatar-img">
+                            {% else %}
+                            <div class="avatar-placeholder">
+                                <i class="bi bi-person-fill"></i>
+                            </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container-fluid admin-content">
+        <!-- Statistics Cards -->
+        <section class="stats-section mb-4">
+            <div class="row g-4">
+                <div class="col-xl-3 col-md-6">
+                    <div class="stat-card">
+                        <div class="stat-icon users">
+                            <i class="bi bi-people"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 class="stat-number">{{ total_users|default:0 }}</h3>
+                            <p class="stat-label">Total Users</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-3 col-md-6">
+                    <div class="stat-card wedding-highlight">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #e91e63, #ad1457);">
+                            <i class="bi bi-heart-fill"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 class="stat-number">{{ wedding_bookings|default:0 }}</h3>
+                            <p class="stat-label">Wedding Bookings</p>
+                            <small class="text-muted">Revenue: ${{ wedding_revenue|default:0 }}</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-3 col-md-6">
+                    <div class="stat-card">
+                        <div class="stat-icon bookings">
+                            <i class="bi bi-calendar-check"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 class="stat-number">{{ total_bookings|default:0 }}</h3>
+                            <p class="stat-label">Total Bookings</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-3 col-md-6">
+                    <div class="stat-card">
+                        <div class="stat-icon revenue">
+                            <i class="bi bi-currency-dollar"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 class="stat-number">${{ total_revenue|default:0 }}</h3>
+                            <p class="stat-label">Total Revenue</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Wedding Inquiries Alert Section -->
+        {% if pending_wedding_bookings > 0 %}
+        <section class="mb-4">
+            <div class="alert alert-warning d-flex align-items-center" role="alert">
+                <i class="bi bi-exclamation-triangle-fill me-3 fs-4"></i>
+                <div>
+                    <h5 class="alert-heading mb-1">New Wedding Inquiries!</h5>
+                    <p class="mb-0">You have <strong>{{ pending_wedding_bookings }}</strong> pending wedding booking{{
+                        pending_wedding_bookings|pluralize }} that need attention.</p>
+                </div>
+                <a href="#wedding-inquiries" class="btn btn-warning ms-auto">Review Now</a>
+            </div>
+        </section>
+        {% endif %}
+
+        <!-- Recent Wedding Inquiries Section -->
+        {% if recent_wedding_inquiries %}
+        <section class="admin-section mb-4" id="wedding-inquiries">
+            <div class="section-header">
+                <h4 class="section-title">
+                    <i class="bi bi-heart-fill me-2 text-danger"></i>
+                    Recent Wedding Inquiries
+                    <span class="badge wedding-badge ms-2">{{ recent_wedding_inquiries|length }}</span>
+                </h4>
+            </div>
+            <div class="section-content">
+                <div class="row g-3">
+                    {% for inquiry in recent_wedding_inquiries %}
+                    <div class="col-md-6 col-lg-4">
+                        <div
+                            class="card inquiry-card h-100 {% if inquiry.status == 'pending' %}priority-high{% elif inquiry.status == 'confirmed' %}priority-low{% else %}priority-medium{% endif %}">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-start mb-2">
+                                    <h6 class="card-title mb-0">
+                                        <i class="bi bi-heart text-danger me-1"></i>
+                                        {{ inquiry.user.get_full_name|default:inquiry.user.username }}
+                                    </h6>
+                                    {% if inquiry.status == 'pending' %}
+                                        <span class="badge bg-warning">{{ inquiry.get_status_display }}</span>
+                                    {% elif inquiry.status == 'confirmed' %}
+                                        <span class="badge bg-success">{{ inquiry.get_status_display }}</span>
+                                    {% else %}
+                                        <span class="badge bg-secondary">{{ inquiry.get_status_display }}</span>
+                                    {% endif %}
+                                </div>
+                                <p class="card-text small text-muted mb-2">
+                                    <i class="bi bi-envelope me-1"></i> {{ inquiry.contact_email }}<br>
+                                    <i class="bi bi-phone me-1"></i> {{ inquiry.contact_phone }}<br>
+                                    <i class="bi bi-calendar me-1"></i> {{ inquiry.event_date|date:"M d, Y" }}<br>
+                                    <i class="bi bi-people me-1"></i> {{ inquiry.guest_count }} guests
+                                </p>
+                                {% if inquiry.venue_preference and inquiry.venue_preference != 'Not specified' %}
+                                <p class="card-text small">
+                                    <i class="bi bi-geo-alt me-1"></i> {{ inquiry.venue_preference }}
+                                </p>
+                                {% endif %}
+                                <div class="d-flex justify-content-between align-items-center mt-3">
+                                    <small class="text-muted">
+                                        {{ inquiry.booked_at|timesince }} ago
+                                    </small>
+                                    <div class="btn-group btn-group-sm">
+                                        <a href="{% url 'manage_booking' inquiry.id %}" class="btn btn-outline-primary"
+                                            title="Manage">
+                                            <i class="bi bi-gear"></i>
+                                        </a>
+                                        {% if inquiry.status == 'pending' %}
+                                        <button class="btn btn-outline-success" title="Quick Confirm"
+                                            onclick="quickConfirmBooking({{ inquiry.id }}, '{{ inquiry.user.get_full_name|default:inquiry.user.username }}')">
+                                            <i class="bi bi-check-lg"></i>
+                                        </button>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                                <div class="mt-2">
+                                    <span class="badge bg-info">${{ inquiry.total_amount|default:0 }}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </section>
+        {% endif %}
+
+        <!-- Quick Actions -->
+        <section class="quick-actions-section mb-4">
+            <div class="row g-3">
+                <div class="col-lg-3 col-md-6">
+                    <a href="#user-section" class="quick-action-card">
+                        <div class="action-icon">
+                            <i class="bi bi-person-check"></i>
+                        </div>
+                        <div class="action-content">
+                            <h6>Manage Users</h6>
+                            <small>Approve/Reject Users</small>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <a href="#wedding-inquiries" class="quick-action-card wedding-highlight">
+                        <div class="action-icon">
+                            <i class="bi bi-heart-fill"></i>
+                        </div>
+                        <div class="action-content">
+                            <h6>Wedding Inquiries</h6>
+                            <small>{{ pending_wedding_bookings }} pending</small>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <a href="{% url 'send_email' %}" class="quick-action-card">
+                        <div class="action-icon">
+                            <i class="bi bi-envelope"></i>
+                        </div>
+                        <div class="action-content">
+                            <h6>Send Email</h6>
+                            <small>Contact users</small>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <a href="#bookings-section" class="quick-action-card">
+                        <div class="action-icon">
+                            <i class="bi bi-calendar-check"></i>
+                        </div>
+                        <div class="action-content">
+                            <h6>Review Bookings</h6>
+                            <small>Manage reservations</small>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <div class="row">
+            <!-- Main Content Area -->
+            <div class="col-xl-8 col-lg-7">
+                <!-- User Management Section -->
+                <section class="admin-section" id="user-section">
+                    <div class="section-header">
+                        <h4 class="section-title">
+                            <i class="bi bi-people me-2"></i>
+                            User Management
+                        </h4>
+                        <div class="section-actions">
+                            <div class="btn-group btn-group-sm filter-buttons">
+                                <button class="btn btn-outline-primary active"
+                                    onclick="filterUsers('all', this)">All</button>
+                                <button class="btn btn-outline-primary"
+                                    onclick="filterUsers('pending', this)">Pending</button>
+                                <button class="btn btn-outline-primary"
+                                    onclick="filterUsers('active', this)">Active</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="section-content">
+                        <div class="table-responsive">
+                            <table class="table table-hover data-table">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>User</th>
+                                        <th>Email</th>
+                                        <th>Join Date</th>
+                                        <th>Status</th>
+                                        <th>Bookings</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for user_profile in users %}
+                                    <tr class="user-row"
+                                        data-status="{% if user_profile.is_active %}active{% else %}pending{% endif %}">
+                                        <td>
+                                            <div class="d-flex align-items-center">
+                                                <div class="user-avatar me-3">
+                                                    <div
+                                                        class="avatar-sm bg-primary text-white d-flex align-items-center justify-content-center rounded-circle">
+                                                        {{
+                                                        user_profile.first_name|first|default:user_profile.username|first|upper
+                                                        }}
+                                                    </div>
+                                                </div>
+                                                <div>
+                                                    <div class="fw-semibold">{{
+                                                        user_profile.get_full_name|default:user_profile.username }}
+                                                    </div>
+                                                    <small class="text-muted">@{{ user_profile.username }}</small>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>{{ user_profile.email }}</td>
+                                        <td>{{ user_profile.date_joined|date:"M d, Y" }}</td>
+                                        <td>
+                                            {% if user_profile.is_active %}
+                                            <span class="badge bg-success">Active</span>
+                                            {% else %}
+                                            <span class="badge bg-warning">Pending</span>
+                                            {% endif %}
+                                        </td>
+                                        <td>
+                                            <span class="badge bg-info">{{ user_profile.booking_set.count }}</span>
+                                        </td>
+                                        <td>
+                                            <div class="btn-group btn-group-sm">
+                                                <a href="{% url 'manage_user' user_profile.id %}"
+                                                    class="btn btn-outline-primary btn-sm" title="View Details">
+                                                    <i class="bi bi-eye"></i>
+                                                </a>
+                                                {% if not user_profile.is_active %}
+                                                <button class="btn btn-outline-success btn-sm" title="Approve User"
+                                                    onclick="approveUser({{ user_profile.id }}, '{{ user_profile.username }}')">
+                                                    <i class="bi bi-check-lg"></i>
+                                                </button>
+                                                {% endif %}
+                                                <button class="btn btn-outline-danger btn-sm"
+                                                    title="{% if user_profile.is_active %}Deactivate{% else %}Reject{% endif %}"
+                                                    onclick="toggleUserStatus({{ user_profile.id }}, '{{ user_profile.username }}', {{ user_profile.is_active|yesno:'true,false' }})">
+                                                    <i
+                                                        class="bi bi-{% if user_profile.is_active %}x-lg{% else %}trash{% endif %}"></i>
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    {% empty %}
+                                    <tr>
+                                        <td colspan="6" class="text-center py-5">
+                                            <i class="bi bi-people text-muted" style="font-size: 3rem;"></i>
+                                            <p class="text-muted mt-2">No users found</p>
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Bookings Management -->
+                <section class="admin-section mt-4" id="bookings-section">
+                    <div class="section-header">
+                        <h4 class="section-title">
+                            <i class="bi bi-calendar-check me-2"></i>
+                            Recent Bookings
+                        </h4>
+                        <div class="section-actions">
+                            <div class="btn-group btn-group-sm filter-buttons">
+                                <button class="btn btn-outline-primary active"
+                                    onclick="filterBookings('all', this)">All</button>
+                                <button class="btn btn-outline-primary"
+                                    onclick="filterBookings('pending', this)">Pending</button>
+                                <button class="btn btn-outline-primary"
+                                    onclick="filterBookings('confirmed', this)">Confirmed</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="section-content">
+                        <div class="table-responsive">
+                            <table class="table table-hover data-table">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Customer</th>
+                                        <th>Event</th>
+                                        <th>Date</th>
+                                        <th>Guests</th>
+                                        <th>Amount</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for booking in bookings %}
+                                    <tr class="booking-row {% if booking.event.event_type == 'wedding' %}wedding-highlight{% endif %}"
+                                        data-status="{{ booking.status }}">
+                                        <td>
+                                            <div class="d-flex align-items-center">
+                                                <div class="user-avatar me-3">
+                                                    {% if booking.user.profile_picture %}
+                                                    <img src="{{ booking.user.profile_picture.url }}"
+                                                        alt="{{ booking.user.username }}" class="avatar-sm">
+                                                    {% else %}
+                                                    <div
+                                                        class="avatar-sm bg-primary text-white d-flex align-items-center justify-content-center rounded-circle">
+                                                        {{
+                                                        booking.user.first_name|first|default:booking.user.username|first|upper
+                                                        }}
+                                                    </div>
+                                                    {% endif %}
+                                                </div>
+                                                <div>
+                                                    <div class="fw-semibold">{{
+                                                        booking.user.get_full_name|default:booking.user.username }}
+                                                    </div>
+                                                    <small class="text-muted">{{ booking.contact_email }}</small>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <span
+                                                class="badge event-badge event-{{ booking.event.event_type }} {% if booking.event.event_type == 'wedding' %}wedding-badge{% endif %}">
+                                                {% if booking.event.event_type == 'wedding' %}
+                                                <i class="bi bi-heart-fill me-1"></i>
+                                                {% endif %}
+                                                {{ booking.event.get_event_type_display }}
+                                            </span>
+                                        </td>
+                                        <td>
+                                            <div class="fw-semibold">{{ booking.event_date|date:"M d, Y" }}</div>
+                                            {% if booking.event_time %}
+                                            <small class="text-muted">{{ booking.event_time|time:"H:i" }}</small>
+                                            {% endif %}
+                                        </td>
+                                        <td>{{ booking.guest_count|default:"N/A" }}</td>
+                                        <td class="fw-semibold">${{ booking.total_amount|default:0 }}</td>
+                                        <td>
+                                            <span class="badge status-{{ booking.status }}">
+                                                {{ booking.get_status_display }}
+                                            </span>
+                                        </td>
+                                        <td>
+                                            <div class="btn-group btn-group-sm">
+                                                <a href="{% url 'manage_booking' booking.id %}"
+                                                    class="btn btn-outline-primary btn-sm" title="Manage">
+                                                    <i class="bi bi-gear"></i>
+                                                </a>
+                                                <button class="btn btn-outline-danger btn-sm" title="Delete"
+                                                    onclick="deleteBooking({{ booking.id }})">
+                                                    <i class="bi bi-trash"></i>
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    {% empty %}
+                                    <tr>
+                                        <td colspan="7" class="text-center py-5">
+                                            <i class="bi bi-calendar-x text-muted" style="font-size: 3rem;"></i>
+                                            <p class="text-muted mt-2">No bookings found</p>
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+             <!-- Enhanced Sidebar -->
+            <div class="col-xl-4 col-lg-5">
+                <!-- Wedding Statistics -->
+                <section class="admin-section">
+                    <div class="section-header">
+                        <h5 class="section-title">
+                            <i class="bi bi-heart-fill me-2 text-danger"></i>
+                            Wedding Statistics
+                        </h5>
+                    </div>
+                    <div class="section-content">
+                        <div class="row g-3">
+                            <div class="col-6">
+                                <div class="mini-stat">
+                                    <h4 class="text-danger">{{ pending_wedding_bookings|default:0 }}</h4>
+                                    <small class="text-muted">Pending Wedding Inquiries</small>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="mini-stat">
+                                    <h4 class="text-success">{{ confirmed_wedding_bookings|default:0 }}</h4>
+                                    <small class="text-muted">Confirmed Weddings</small>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="mini-stat">
+                                    <h4 class="text-primary">${{ wedding_revenue|default:0 }}</h4>
+                                    <small class="text-muted">Wedding Revenue</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Recent Activities -->
+                <section class="admin-section mt-4">
+                    <div class="section-header">
+                        <h5 class="section-title">
+                            <i class="bi bi-activity me-2"></i>
+                            Recent Activities
+                        </h5>
+                    </div>
+                    <div class="section-content">
+                        <div class="activity-list">
+                            {% for booking in bookings|slice:":5" %}
+                            <div class="activity-item">
+                                <div class="activity-icon {% if booking.event.event_type == 'wedding' %}wedding{% else %}booking{% endif %}">
+                                    <i class="bi bi-{% if booking.event.event_type == 'wedding' %}heart-fill{% else %}calendar-plus{% endif %}"></i>
+                                </div>
+                                <div class="activity-content">
+                                    <div class="activity-title">
+                                        New {{ booking.event.get_event_type_display|lower }} 
+                                        {% if booking.event.event_type == 'wedding' %}inquiry{% else %}booking{% endif %}
+                                    </div>
+                                    <div class="activity-time">{{ booking.booked_at|timesince }} ago</div>
+                                </div>
+                            </div>
+                            {% endfor %}
+
+                            {% for user_profile in users|slice:":3" %}
+                            <div class="activity-item">
+                                <div class="activity-icon user">
+                                    <i class="bi bi-person-plus"></i>
+                                </div>
+                                <div class="activity-content">
+                                    <div class="activity-title">{{ user_profile.username }} registered</div>
+                                    <div class="activity-time">{{ user_profile.date_joined|timesince }} ago</div>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </section>
+                <!-- Quick Stats -->
+                <section class="admin-section mt-4">
+                    <div class="section-header">
+                        <h5 class="section-title">
+                            <i class="bi bi-graph-up me-2"></i>
+                            Quick Stats
+                        </h5>
+                    </div>
+                    <div class="section-content">
+                        <div class="row g-3">
+                            <div class="col-6">
+                                <div class="mini-stat">
+                                    <h4 class="text-warning">{{ pending_bookings|default:0 }}</h4>
+                                    <small class="text-muted">Pending Bookings</small>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="mini-stat">
+                                    <h4 class="text-success">{{ confirmed_bookings|default:0 }}</h4>
+                                    <small class="text-muted">Confirmed</small>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="mini-stat">
+                                    <h4 class="text-info">{{ corporate_bookings|default:0 }}</h4>
+                                    <small class="text-muted">Corporate Events</small>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="mini-stat">
+                                    <h4 class="text-secondary">{{ private_bookings|default:0 }}</h4>
+                                    <small class="text-muted">Private Events</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- System Info -->
+                <section class="admin-section mt-4">
+                    <div class="section-header">
+                        <h6 class="section-title">
+                            <i class="bi bi-info-circle me-2"></i>
+                            System Info
+                        </h6>
+                    </div>
+                    <div class="section-content">
+                        <div class="system-info">
+                            <div class="info-item">
+                                <span>Server Status</span>
+                                <span class="badge bg-success">Online</span>
+                            </div>
+                            <div class="info-item">
+                                <span>Database</span>
+                                <span class="badge bg-success">Connected</span>
+                            </div>
+                            <div class="info-item">
+                                <span>Last Backup</span>
+                                <span class="text-muted">{{ last_backup|default:"Never" }}</span>
+                            </div>
+                            <div class="info-item">
+                                <span>Version</span>
+                                <span class="text-muted">v2.1.0</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="{% static 'assets/js/admin_dashboard.js' %}"></script>
+{% endblock %}

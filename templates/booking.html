@@ -1,0 +1,129 @@
+{% block content %}
+<div class="container my-5">
+    <!-- Heading -->
+    <h1 class="text-center mb-4 fw-bold text-primary">Book Your Event: {{ event.name }}</h1>
+
+    <!-- Messages -->
+    {% if messages %}
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            {% for message in messages %}
+            <div class="alert {% if 'error' in  message.tags %} alert-danger {% else %} alert-success {% endif %} alert-dismissible fade show"
+                role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Event Card -->
+    <div class="row justify-content-center">
+        <div class="col-lg-8 col-md-10">
+            <div class="card shadow-lg border-0">
+                <!-- Event Image -->
+                <img src="{{ event.image.url|default:'/static/assets/images/default-event.jpg' }}"
+                    class="card-img-top img-fluid rounded-top" alt="{{ event.name }}"
+                    style="max-height: 400px; object-fit: cover;">
+
+                <!-- Card Body -->
+                <div class="card-body p-4">
+                    <h3 class="card-title fw-bold text-dark mb-3">{{ event.name }}</h3>
+                    <ul class="list-group list-group-flush mb-4">
+                        <li class="list-group-item d-flex justify-content-between">
+                            <strong>Price:</strong>
+                            <span class="text-success">${{ event.price }} (Customizable Prize)</span>
+                        </li>
+                    </ul>
+                    <p class="card-text text-muted">{{ event.description }}</p>
+
+                    <!-- Booking Form -->
+                    <form method="POST" action="{% url 'booking' event.id %}" class="text-center">
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <label for="location" class="form-label fw-bold">Choose Location:</label>
+                            <select name="location" id="location" class="form-select" required>
+                                <option value="">-- Select a Location --</option>
+                                {% for value, label in locations %}
+                                <option value="{{ value }}">{{ label }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <div class="mb-3">
+                                <label for="preferred_date" class="form-label fw-bold">Preferred Booking Date:</label>
+                                <input type="date" name="preferred_date" id="preferred_date" class="form-control" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-success btn-lg px-5 py-2 mt-3">
+                            Confirm Booking
+                        </button>
+                    </form>
+
+                    <!-- Back Button -->
+                    <div class="text-center mt-3">
+                        <a href="{% url 'home' %}" class="btn btn-outline-secondary px-4 py-2">
+                            Back to Home
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Optional Custom CSS -->
+<style>
+    .card {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15) !important;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .btn-success {
+        background-color: #28a745;
+        border: none;
+        transition: background-color 0.3s ease, transform 0.2s ease;
+    }
+
+    .btn-success:hover {
+        background-color: #218838;
+        transform: scale(1.05);
+    }
+
+    .btn-outline-secondary {
+        transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    .btn-outline-secondary:hover {
+        background-color: #6c757d;
+        color: #fff;
+        transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    .form-control {
+        background-color: #333;
+        border: 1px solid #444;
+        color: #fff;
+        border-radius: 4px;
+    }
+
+    .form-control:focus {
+        background-color: #333;
+        border-color: #28a745;
+        box-shadow: none;
+    }
+
+    /* Ensure date picker matches dark theme */
+    input[type="date"]::-webkit-calendar-picker-indicator {
+        filter: invert(1);
+    }
+</style>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+{% endblock %}

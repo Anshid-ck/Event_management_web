@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="EventSphere - Create unforgettable wedding experiences with our expert planning and management services.">
+    <title>EventSphere - Wedding Planning</title>
+     <!-- Custom CSS -->
+    <link rel="stylesheet" href="{% static 'assets/css/wedding.css' %}">
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+</head>
+<body>
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner"></div>
+    </div>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg fixed-top" id="mainNav">
+        <div class="container">
+            <a class="navbar-brand" href="#home">EventSphere</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#gallery">Gallery</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#pricing">Pricing</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#testimonials">Testimonials</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <!-- Hero Section -->
+    <header id="home" class="hero-section">
+        <div class="container">
+            <div class="hero-content text-center text-white">
+                <h1 class="hero-title">Your Dream Wedding Awaits</h1>
+                <p class="hero-subtitle col-md-8 mx-auto">
+                    Transform your vision into reality with EventSphere's premium wedding planning services. From intimate ceremonies to grand celebrations, we craft unforgettable moments.
+                </p>
+                <div class="d-flex gap-3 justify-content-center flex-wrap">
+                    <a href="#contact" class="btn btn-primary btn-lg">Start Planning</a>
+                    <a href="#gallery" class="btn btn-outline-light btn-lg">View Gallery</a>
+                </div>
+            </div>
+        </div>
+    </header>
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-6 col-md-3 stat-item fade-in">
+                    <span class="stat-number">500+</span>
+                    <span class="stat-label">Weddings Planned</span>
+                </div>
+                <div class="col-6 col-md-3 stat-item fade-in">
+                    <span class="stat-number">15+</span>
+                    <span class="stat-label">Years Experience</span>
+                </div>
+                <div class="col-6 col-md-3 stat-item fade-in">
+                    <span class="stat-number">98%</span>
+                    <span class="stat-label">Happy Couples</span>
+                </div>
+                <div class="col-6 col-md-3 stat-item fade-in">
+                    <span class="stat-number">50+</span>
+                    <span class="stat-label">Vendor Partners</span>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Services Section -->
+    <section id="services" class="py-5 bg-white">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5 fw-bold mb-3 fade-in">Our Wedding Services</h2>
+                <p class="fs-5 text-muted col-md-8 mx-auto fade-in">
+                    Every detail matters when it comes to your special day. Our comprehensive services ensure perfection.
+                </p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4 fade-in">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="bi bi-camera-fill"></i>
+                        </div>
+                        <h3 class="h5 fw-bold mb-3">Photography & Video</h3>
+                        <p class="text-muted">Professional photographers and videographers capture every precious moment with artistic excellence.</p>
+                        <ul class="list-unstyled text-muted small mt-3">
+                            <li><i class="bi bi-check-circle text-success me-2"></i>Pre-wedding shoots</li>
+                            <li><i class="bi bi-check-circle text-success me-2"></i>Drone coverage</li>
+                            <li><i class="bi bi-check-circle text-success me-2"></i>Same-day edits</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 fade-in">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="bi bi-flower1"></i>
+                        </div>
+                        <h3 class="h5 fw-bold mb-3">Floral Design</h3>
+                        <p class="text-muted">Exquisite floral arrangements that transform your venue into a romantic paradise.</p>
+                        <ul class="list-unstyled text-muted small mt-3">
+                            <li><i class="bi bi-check-circle text-success me-2"></i>Bridal bouquets</li>
+                            <li><i class="bi bi-check-circle text-success me-2"></i>Centerpieces</li>
+                            <li><i class="bi bi-check-circle text-success me-2"></i>Ceremony decor</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 fade-in">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="bi bi-music-note-beamed"></i>
+                        </div>
+                        <h3 class="h5 fw-bold mb-3">Entertainment</h3>
+                        <p class="text-muted">Live bands, DJs, and performers to keep your guests dancing all night long.</p>
+                        <ul class="list-unstyled text-muted small mt-3">
+                            <li><i class="bi bi-check-circle text-success me-2"></i>Live music</li>
+                            <li><i class="bi bi-check-circle text-success me-2"></i>DJ services</li>
+                            <li><i class="bi bi-check-circle text-success me-2"></i>Special performances</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 fade-in">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="bi bi-cake2-fill"></i>
+                        </div>
+                        <h3 class="h5 fw-bold mb-3">Catering Excellence</h3>
+                        <p class="text-muted">Culinary masterpieces from world-class chefs, customized to your taste and dietary needs.</p>
+                        <ul class="list-unstyled text-muted small mt-3">
+                            <li><i class="bi bi-check-circle text-success me-2"></i>Menu tasting</li>
+                            <li><i class="bi bi-check-circle text-success me-2"></i>Cocktail service</li>
+                            <li><i class="bi bi-check-circle text-success me-2"></i>Wedding cakes</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 fade-in">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="bi bi-calendar-heart-fill"></i>
+                        </div>
+                        <h3 class="h5 fw-bold mb-3">Full Planning</h3>
+                        <p class="text-muted">End-to-end wedding planning services for a stress-free journey to your perfect day.</p>
+                        <ul class="list-unstyled text-muted small mt-3">
+                            <li><i class="bi bi-check-circle text-success me-2"></i>Venue selection</li>
+                            <li><i class="bi bi-check-circle text-success me-2"></i>Vendor management</li>
+                            <li><i class="bi bi-check-circle text-success me-2"></i>Day coordination</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 fade-in">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="bi bi-gift-fill"></i>
+                        </div>
+                        <h3 class="h5 fw-bold mb-3">Guest Services</h3>
+                        <p class="text-muted">Comprehensive guest management from invitations to accommodations and transportation.</p>
+                        <ul class="list-unstyled text-muted small mt-3">
+                            <li><i class="bi bi-check-circle text-success me-2"></i>RSVP management</li>
+                            <li><i class="bi bi-check-circle text-success me-2"></i>Hotel bookings</li>
+                            <li><i class="bi bi-check-circle text-success me-2"></i>Transportation</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Gallery Section -->
+    <section id="gallery" class="py-5 bg-light">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5 fw-bold mb-3 fade-in">Wedding Gallery</h2>
+                <p class="fs-5 text-muted col-md-8 mx-auto fade-in">
+                    Be inspired by the magical moments we've created for our couples.
+                </p>
+            </div>
+            <div class="row g-4">
+                <div class="col-6 col-md-4 col-lg-3 fade-in">
+                    <div class="gallery-container">
+                        <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=400&h=250&fit=crop" class="gallery-img" alt="Wedding moment">
+                        <div class="gallery-overlay">
+                            <div class="gallery-text">
+                                <h5>Garden Ceremony</h5>
+                                <p class="small mb-0">Romantic outdoor setting</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-4 col-lg-3 fade-in">
+                    <div class="gallery-container">
+                        <img src="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=400&h=250&fit=crop" class="gallery-img" alt="Wedding moment">
+                        <div class="gallery-overlay">
+                            <div class="gallery-text">
+                                <h5>Elegant Reception</h5>
+                                <p class="small mb-0">Luxurious ballroom setup</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-4 col-lg-3 fade-in">
+                    <div class="gallery-container">
+                        <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=400&h=250&fit=crop" class="gallery-img" alt="Wedding moment">
+                        <div class="gallery-overlay">
+                            <div class="gallery-text">
+                                <h5>Beach Wedding</h5>
+                                <p class="small mb-0">Sunset ceremony by the sea</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-4 col-lg-3 fade-in">
+                    <div class="gallery-container">
+                        <img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=400&h=250&fit=crop" class="gallery-img" alt="Wedding moment">
+                        <div class="gallery-overlay">
+                            <div class="gallery-text">
+                                <h5>Traditional Ceremony</h5>
+                                <p class="small mb-0">Cultural wedding rituals</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-4 col-lg-3 fade-in">
+                    <div class="gallery-container">
+                        <img src="https://images.unsplash.com/photo-1529636798458-92182e662485?w=400&h=250&fit=crop" class="gallery-img" alt="Wedding decor">
+                        <div class="gallery-overlay">
+                            <div class="gallery-text">
+                                <h5>Floral Arrangements</h5>
+                                <p class="small mb-0">Stunning centerpieces</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-4 col-lg-3 fade-in">
+                    <div class="gallery-container">
+                        <img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=400&h=250&fit=crop" class="gallery-img" alt="Wedding cake">
+                        <div class="gallery-overlay">
+                            <div class="gallery-text">
+                                <h5>Wedding Cakes</h5>
+                                <p class="small mb-0">Artistic confections</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-4 col-lg-3 fade-in">
+                    <div class="gallery-container">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=250&fit=crop" class="gallery-img" alt="Wedding details">
+                        <div class="gallery-overlay">
+                            <div class="gallery-text">
+                                <h5>Detail Shots</h5>
+                                <p class="small mb-0">Capturing memories</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-4 col-lg-3 fade-in">
+                    <div class="gallery-container">
+                        <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=400&h=250&fit=crop" class="gallery-img" alt="Wedding party">
+                        <div class="gallery-overlay">
+                            <div class="gallery-text">
+                                <h5>Celebration Moments</h5>
+                                <p class="small mb-0">Joy and laughter</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Pricing Section -->
+    <section id="pricing" class="py-5 bg-white">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5 fw-bold mb-3 fade-in">Wedding Packages</h2>
+                <p class="fs-5 text-muted col-md-8 mx-auto fade-in">
+                    Choose the perfect package for your dream wedding or customize your own.
+                </p>
+            </div>
+            <div class="row g-4 align-items-center">
+                <div class="col-lg-4 fade-in">
+                    <div class="pricing-card">
+                        <h3 class="h4 fw-bold mb-3">Essential</h3>
+                        <div class="pricing-price">$5,000</div>
+                        <p class="text-muted mb-4">Perfect for intimate celebrations</p>
+                        <ul class="pricing-features">
+                            <li><i class="bi bi-check-lg"></i> Day-of coordination</li>
+                            <li><i class="bi bi-check-lg"></i> Vendor recommendations</li>
+                            <li><i class="bi bi-check-lg"></i> Timeline creation</li>
+                            <li><i class="bi bi-check-lg"></i> 2 planning meetings</li>
+                            <li><i class="bi bi-check-lg"></i> Emergency kit</li>
+                        </ul>
+                        <a href="#contact" class="btn btn-outline-primary w-100">Get Started</a>
+                    </div>
+                </div>
+                <div class="col-lg-4 fade-in">
+                    <div class="pricing-card featured">
+                        <div class="pricing-badge">Popular</div>
+                        <h3 class="h4 fw-bold mb-3">Premium</h3>
+                        <div class="pricing-price">$15,000</div>
+                        <p class="text-muted mb-4">Our most popular package</p>
+                        <ul class="pricing-features">
+                            <li><i class="bi bi-check-lg"></i> Full planning services</li>
+                            <li><i class="bi bi-check-lg"></i> Vendor management</li>
+                            <li><i class="bi bi-check-lg"></i> Design consultation</li>
+                            <li><i class="bi bi-check-lg"></i> Guest management</li>
+                            <li><i class="bi bi-check-lg"></i> Rehearsal coordination</li>
+                            <li><i class="bi bi-check-lg"></i> Unlimited meetings</li>
+                        </ul>
+                        <a href="#contact" class="btn btn-primary w-100">Get Started</a>
+                    </div>
+                </div>
+                <div class="col-lg-4 fade-in">
+                    <div class="pricing-card">
+                        <h3 class="h4 fw-bold mb-3">Luxury</h3>
+                        <div class="pricing-price">$30,000+</div>
+                        <p class="text-muted mb-4">Ultimate wedding experience</p>
+                        <ul class="pricing-features">
+                            <li><i class="bi bi-check-lg"></i> Everything in Premium</li>
+                            <li><i class="bi bi-check-lg"></i> Destination planning</li>
+                            <li><i class="bi bi-check-lg"></i> Multi-day events</li>
+                            <li><i class="bi bi-check-lg"></i> Personal concierge</li>
+                            <li><i class="bi bi-check-lg"></i> Custom experiences</li>
+                            <li><i class="bi bi-check-lg"></i> VIP treatment</li>
+                        </ul>
+                        <a href="#contact" class="btn btn-outline-primary w-100">Get Started</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="testimonial-section">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5 fw-bold mb-3 fade-in">Love Stories</h2>
+                <p class="fs-5 text-muted col-md-8 mx-auto fade-in">
+                    Hear from the couples who trusted us with their special day.
+                </p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4 fade-in">
+                    <div class="testimonial-card">
+                        <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&h=80&fit=crop" class="testimonial-image" alt="Sarah">
+                        <p class="testimonial-text">"EventSphere made our wedding day absolutely magical. Every detail was perfect, and we couldn't have asked for a better team!"</p>
+                        <h5 class="testimonial-author">Sarah & Michael</h5>
+                        <div class="text-warning">
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 fade-in">
+                    <div class="testimonial-card">
+                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&h=80&fit=crop" class="testimonial-image" alt="Emily">
+                        <p class="testimonial-text">"From start to finish, the planning process was seamless. They turned our vision into reality and exceeded all expectations!"</p>
+                        <h5 class="testimonial-author">Emily & James</h5>
+                        <div class="text-warning">
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 fade-in">
+                    <div class="testimonial-card">
+                        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=80&h=80&fit=crop" class="testimonial-image" alt="David">
+                        <p class="testimonial-text">"Professional, creative, and incredibly organized. EventSphere handled everything so we could enjoy our special day stress-free!"</p>
+                        <h5 class="testimonial-author">Jessica & David</h5>
+                        <div class="text-warning">
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Contact Section -->
+    <section id="contact" class="py-5 bg-gradient-header text-white">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5 fw-bold mb-3 fade-in">Start Your Journey</h2>
+                <p class="fs-5 col-md-8 mx-auto fade-in">
+                    Let's create the wedding of your dreams together. Tell us about your vision.
+                </p>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="contact-form fade-in">
+                        <form id="weddingForm" method="post" action="{% url 'wedding_inquiry' %}">
+                            {% csrf_token %}
+                            <input type="hidden" name="inquiry_type" value="booking">
+                            <input type="hidden" name="event_type" value="wedding">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label for="firstName" class="form-label">Bride's First Name *</label>
+                                    <input type="text" class="form-control" id="firstName" name="bride_name" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="lastName" class="form-label">Groom's First Name *</label>
+                                    <input type="text" class="form-control" id="groomName" name="groom_name" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="email" class="form-label">Email Address *</label>
+                                    <input type="email" class="form-control" id="email" name="email" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="phone" class="form-label">Phone Number *</label>
+                                    <input type="tel" class="form-control" id="phone" name="phone" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="weddingDate" class="form-label">Wedding Date</label>
+                                    <input type="date" class="form-control" id="weddingDate" name="event_date" >
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="guestCount" class="form-label">Expected Guests</label>
+                                    <input type="number" class="form-control" id="guestCount" placeholder="150" min="20" maxlength="1000">
+
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="venue" class="form-label">Venue Preference</label>
+                                    <select class="form-select" id="venue" name="venue_preference">
+                                        <option value="">Select venue type</option>
+                                        <option>Garden/Outdoor</option>
+                                        <option>Ballroom</option>
+                                        <option>Beach</option>
+                                        <option>Church</option>
+                                        <option>Destination</option>
+                                        <option>Other</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="budget" class="form-label">Budget Range</label>
+                                    <select class="form-select" id="budget" name="budget_range">
+                                        <option value="">Select budget</option>
+                                        <option>$5,000 - $10,000</option>
+                                        <option>$10,000 - $25,000</option>
+                                        <option>$25,000 - $50,000</option>
+                                        <option>$50,000 - $100,000</option>
+                                        <option>$100,000+</option>
+                                    </select>
+                                </div>
+                               <div class="col-md-6">
+                                    <label for="weddingStyle" class="form-label">Wedding Style</label>
+                                    <select class="form-select" id="weddingStyle" name="wedding_style">
+                                        <option value="">Select style</option>
+                                        <option>Traditional</option>
+                                        <option>Modern</option>
+                                        <option>Rustic</option>
+                                        <option>Vintage</option>
+                                        <option>Boho</option>
+                                        <option>Luxury</option>
+                                        <option>Minimalist</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="services" class="form-label">Services Needed</label>
+                                    <select class="form-select" id="services" name="services_needed">
+                                        <option value="">Select primary service</option>
+                                        <option>Full Wedding Planning</option>
+                                        <option>Day-of Coordination</option>
+                                        <option>Partial Planning</option>
+                                        <option>Venue Finding</option>
+                                        <option>Vendor Management</option>
+                                        <option>Design & Decor</option>
+                                    </select>
+                                </div>
+                            </div>
+                             <div class="col-12">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="newsletter" name="newsletter_signup">
+                                        <label class="form-check-label" for="newsletter">
+                                            Subscribe to our wedding planning newsletter for tips and inspiration
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-12 text-center">
+                                    <button type="submit" class="btn btn-primary btn-lg px-5" id="submitBtn">
+                                        <i class="bi bi-heart-fill me-2"></i>
+                                        Send Wedding Inquiry
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                        <div id="successMessage" class="d-none text-center mt-4">
+                            <i class="bi bi-check-circle-fill text-success display-4"></i>
+                            <h3 class="mt-3 text-success">Thank You!</h3>
+                            <p class="text-muted">We've received your wedding inquiry and will contact you within 24 hours to discuss your dream wedding.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <h4 class="footer-brand">EventSphere</h4>
+                    <p class="text-white-50">Creating unforgettable wedding experiences since 2010.</p>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="social-icon"><i class="bi bi-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="bi bi-pinterest"></i></a>
+                        <a href="#" class="social-icon"><i class="bi bi-youtube"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h5 class="mb-3">Quick Links</h5>
+                    <ul class="footer-links">
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#gallery">Gallery</a></li>
+                        <li><a href="#pricing">Packages</a></li>
+                        <li><a href="#testimonials">Testimonials</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 class="mb-3">Services</h5>
+                    <ul class="footer-links">
+                        <li><a href="#">Wedding Planning</a></li>
+                        <li><a href="#">Destination Weddings</a></li>
+                        <li><a href="#">Event Design</a></li>
+                        <li><a href="#">Vendor Management</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 class="mb-3">Contact Info</h5>
+                    <ul class="footer-links">
+                        <li><i class="bi bi-geo-alt me-2"></i> Vazhakkala, Kerala, IN</li>
+                        <li><i class="bi bi-phone me-2"></i> +91 1234567890</li>
+                        <li><i class="bi bi-envelope me-2"></i> weddings@eventsphere.com</li>
+                        <li><i class="bi bi-clock me-2"></i> Mon-Sat: 9AM-7PM</li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="my-4 border-white-50">
+            <div class="text-center">
+                <p class="mb-0">&copy; 2025 EventSphere. All rights reserved. | <a href="#" class="text-white-50">Privacy Policy</a> | <a href="#" class="text-white-50">Terms of Service</a></p>
+            </div>
+        </div>
+    </footer>
+    <!-- Scroll to Top Button -->
+    <div class="scroll-top" id="scrollTop">
+        <i class="bi bi-arrow-up"></i>
+    </div>
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Loading animation
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loadingOverlay').classList.add('hidden');
+            }, 500);
+        });
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('mainNav');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+            // Scroll to top button
+            const scrollTop = document.getElementById('scrollTop');
+            if (window.scrollY > 300) {
+                scrollTop.classList.add('show');
+            } else {
+                scrollTop.classList.remove('show');
+            }
+        });
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+        // Scroll to top
+        document.getElementById('scrollTop').addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+        // Intersection Observer for fade-in animations
+        const fadeElements = document.querySelectorAll('.fade-in');
+        const fadeObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        });
+        fadeElements.forEach(element => fadeObserver.observe(element));
+       // Enhanced Form submission with proper Django handling
+        document.getElementById('weddingForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const submitBtn = document.getElementById('submitBtn');
+            const originalText = submitBtn.innerHTML;
+            const form = e.target;
+            
+            // Show loading state
+            submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Sending...';
+            submitBtn.disabled = true;
+            
+            try {
+                const formData = new FormData(form);
+                
+                const response = await fetch(form.action, {
+                    method: 'POST',
+                    body: formData,
+                    headers: {
+                        'X-Requested-With': 'XMLHttpRequest',
+                    }
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    // Show success message
+                    document.getElementById('weddingForm').classList.add('d-none');
+                    document.getElementById('successMessage').classList.remove('d-none');
+                    
+                    // Optional: Show additional success details
+                    if (result.booking_id) {
+                        console.log('Booking created with ID:', result.booking_id);
+                    }
+                } else {
+                    // Handle errors
+                    let errorMessage = 'Please check your form and try again.';
+                    if (result.errors) {
+                        errorMessage = Object.values(result.errors).flat().join(' ');
+                    }
+                    alert('Error: ' + errorMessage);
+                }
+            } catch (error) {
+                console.error('Form submission error:', error);
+                alert('Something went wrong. Please try again later.');
+            } finally {
+                // Reset button
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+            }
+        });
+        
+        // Add hover effect to gallery items
+        document.querySelectorAll('.gallery-container').forEach(item => {
+            item.addEventListener('click', function() {
+                // Could open a lightbox or modal here
+                console.log('Gallery item clicked');
+            });
+        });
+        
+        // Set minimum date to today for wedding date picker
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('weddingDate').setAttribute('min', today);
+        
+        // Dynamic copyright year
+        document.querySelector('footer p').innerHTML = document.querySelector('footer p').innerHTML.replace('2025', new Date().getFullYear());
+    </script>
+</body>
+</html>
